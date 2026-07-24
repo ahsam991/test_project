@@ -1,0 +1,39 @@
+{
+  "name": "pricepulse-ai",
+  "version": "1.0.0",
+  "description": "Bangladesh's Intelligent Price Comparison & Deal Discovery Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:scraper\"",
+    "dev:api": "npm run dev --workspace=@pricepulse/api",
+    "dev:web": "npm run dev --workspace=@pricepulse/web",
+    "dev:scraper": "npm run dev --workspace=@pricepulse/scraper",
+    "build": "npm run build --workspaces",
+    "build:api": "npm run build --workspace=@pricepulse/api",
+    "build:web": "npm run build --workspace=@pricepulse/web",
+    "build:scraper": "npm run build --workspace=@pricepulse/scraper",
+    "start": "npm run start --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write \"**/*.{ts,tsx,json}\"",
+    "db:migrate": "npm run db:migrate --workspace=@pricepulse/database",
+    "db:generate": "npm run db:generate --workspace=@pricepulse/database",
+    "db:seed": "npm run db:seed --workspace=@pricepulse/database",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
